@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Sredha ❤️</title>
+  <style>
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('background.jpg') center/cover no-repeat;
+      opacity: 0.25;
+      z-index: -1;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      max-width: 400px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .heart {
+      font-size: 40px;
+      animation: beat 1s infinite;
+      color: #ff4d6d;
+      margin: 15px 0;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      background: #e63950;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      margin-top: 20px;
+      color: #333;
+      font-weight: bold;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      color: #ff4d6d;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop>
+    <source src="May Masam Lyrical Video Song Natturajavu  MG Sreekumar,Sujatha M JayachandranGireesh Puthenchery.mp3" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="card">
+    <h1>My Dear Sredha 💕</h1>
+    <div class="heart">❤️</div>
+    <p>
+      I know you're upset with me… and I'm really sorry 😔<br />
+      Hurting you was never my intention.
+    </p>
+    <p>
+      You mean more to me than I can ever explain.<br />
+      My world feels incomplete when you're angry.
+    </p>
+    <button onclick="showMessage()">Click if you still love me 🥺</button>
+    <button onclick="openGift()">🎁 I have a special gift for you</button>
+    <div id="message" class="message hidden">
+      NJN YALLAM VERUTE CHYUNE ANUU SUTTU,<br />
+      YANIKU YAPOLLUM NINE ESTAMANU 💖<br /><br />
+      SET AYI BUT STIL NINE YANE ORU CRUSH INDU😅😁🌸
+    </div>
+
+    <div class="quiz">
+      <h3>KORACHU QUESTIONS AKAM😄</h3>
+      <p>1️⃣ Who is always right?</p>
+      <button onclick="answer('correct')">Sredha 💁‍♀️</button>
+      <button onclick="answer('wrong')">Me 🤦‍♂️</button>
+
+      <p>2️⃣ What should I do when you’re angry?</p>
+      <button onclick="answer('correct')">Etinte ans nee instel paraja mathii</button>
+      <button onclick="answer('wrong')">allel callil paraa🏃‍♂️</button>
+
+      <p>3️⃣ Do I love you more than anything?</p>
+      <button onclick="finalAnswer()">YESSS ❤️</button>
+    </div>
+  </div>
+
+  <div class="floating-hearts"></div>
+
+  <div id="gift" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:10;">
+    <img src="ourphoto.jpg" alt="Our Photo" style="max-width:90%;max-height:90%;border-radius:20px;box-shadow:0 20px 40px rgba(255,255,255,0.3);animation:fadeIn 1.5s ease;" />
+  </div>
+
+  <script>
+    function answer(type) {
+      if (type === 'correct') {
+        alert('Correct 😍 You know me so well!');
+      } else {
+        alert('Oops dont worry i know appunee😅!');
+      }
+    }
+
+    function finalAnswer() {
+      alert('I LOVE YOU DI APPUVEE 💕
+Please stop being angry ❤️');
+    }
+
+
+    function openGift() {
+      document.getElementById('gift').classList.remove('hidden');
+      document.getElementById('bgMusic').play();
+    }
+
+    function showMessage() {
+      document.getElementById('message').classList.remove('hidden');
+    }
+
+    const heartsContainer = document.querySelector('.floating-hearts');
+
+    function createHeart() {
+      const heart = document.createElement('span');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
